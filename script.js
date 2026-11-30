@@ -227,3 +227,29 @@ function submitOrder(event) {
     closeCheckout();
     toggleCart();
 }
+// --- ACTIVE NAVIGATION SCROLL SPY ---
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+    
+    // Loop through sections to see which one is currently on screen
+    sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        // If we scroll past the top of the section (minus a little offset for the navbar)
+        if (window.scrollY >= sectionTop - 150) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    // Update the nav links
+    navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+        }
+    });
+});
