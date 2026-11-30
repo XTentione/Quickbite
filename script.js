@@ -1,4 +1,5 @@
 let cart = [];
+let isDiscountApplied = false; // Tracks if the promo code is used
 
 // --- 1. MENU FILTERING ---
 function filterMenu(category) {
@@ -22,13 +23,12 @@ function filterMenu(category) {
 
 // --- 2. ADD TO CART (WITH QUANTITY LOGIC) ---
 function addToCart(name, price) {
-    // Check if item is already in cart
     const existingItem = cart.find(item => item.name === name);
     
     if (existingItem) {
-        existingItem.quantity += 1; // Increase quantity
+        existingItem.quantity += 1; 
     } else {
-        cart.push({ name, price, quantity: 1 }); // Add new item
+        cart.push({ name, price, quantity: 1 }); 
     }
     
     updateCartUI();
@@ -42,7 +42,6 @@ function updateCartUI() {
     const cartTotal = document.getElementById('cartTotal');
     const cartCount = document.getElementById('cart-count');
 
-    // Count total items (not just unique items)
     let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
     if (cartCount) cartCount.innerText = totalItems;
     
@@ -57,7 +56,7 @@ function updateCartUI() {
     let total = 0;
 
     cart.forEach((item, index) => {
-        total += (item.price * item.quantity); // Calculate price with quantity
+        total += (item.price * item.quantity); 
         
         const itemDiv = document.createElement('div');
         itemDiv.classList.add('cart-item');
@@ -76,14 +75,18 @@ function updateCartUI() {
         cartItemsContainer.appendChild(itemDiv);
     });
 
-    cartTotal.innerText = `KSh ${total.toLocaleString()}`;
+    // Apply discount if the code is valid
+    if (isDiscountApplied) {
+        total = total * 0.8; // 20% off
+    }
+
+    cartTotal.innerText = `KSh ${Math.round(total).toLocaleString()}`;
 }
 
 // --- 4. INCREASE/DECREASE QUANTITY ---
 function updateQuantity(index, change) {
     cart[index].quantity += change;
     
-    // If quantity drops to 0, remove the item
     if (cart[index].quantity <= 0) {
         removeFromCart(index);
     } else {
@@ -104,40 +107,56 @@ function toggleCart(event) {
     document.getElementById('cartOverlay').classList.toggle('active');
 }
 
-// --- 7. OPEN CHECKOUT MODAL ---
+// --- 7. APPLY PROMO CODE ---
+function applyPromo() {
+    const input = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+    const msg = document.getElementById('discountMessage');
+
+    if (input === "QUICK20") {
+        isDiscountApplied = true;
+        msg.style.display = 'block'; 
+        updateCartUI(); 
+    } else {
+        alert("Invalid promo code. Try QUICK20!");
+        isDiscountApplied = false;
+        msg.style.display = 'none';
+        updateCartUI();
+    }
+}
+
+// --- 8. OPEN CHECKOUT MODAL ---
 function checkout() {
     if (cart.length === 0) {
         alert("Your cart is empty! Add some food first.");
         return;
     }
 
-    // Calculate total to show in the modal
     let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     
-    // Update the modal total
-    document.getElementById('checkoutTotal').innerText = `KSh ${total.toLocaleString()}`;
+    if (isDiscountApplied) {
+        total = total * 0.8;
+    }
+    
+    document.getElementById('checkoutTotal').innerText = `KSh ${Math.round(total).toLocaleString()}`;
 
-    // Show the modal
     document.getElementById('checkoutOverlay').classList.add('active');
     document.getElementById('checkoutModal').classList.add('active');
 }
 
-// --- 8. CLOSE CHECKOUT MODAL ---
+// --- 9. CLOSE CHECKOUT MODAL ---
 function closeCheckout() {
     document.getElementById('checkoutOverlay').classList.remove('active');
     document.getElementById('checkoutModal').classList.remove('active');
 }
 
-// --- 9. SUBMIT ORDER VIA WHATSAPP ---
+// --- 10. SUBMIT ORDER VIA WHATSAPP ---
 function submitOrder(event) {
-    event.preventDefault(); // Stop form from reloading the page
+    event.preventDefault(); 
 
-    // Get user details
     const name = document.getElementById('customerName').value;
     const phone = document.getElementById('customerPhone').value;
     const address = document.getElementById('customerAddress').value;
 
-    // REPLACE WITH YOUR WHATSAPP NUMBER (No + sign)
     const phoneNumber = "254791188746"; 
 
     let message = `*NEW ORDER FROM QUICKBITE*%0A%0A`;
@@ -154,37 +173,42 @@ function submitOrder(event) {
         message += `▪️ ${item.quantity}x ${item.name} - KSh ${itemTotal.toLocaleString()}%0A`;
     });
 
-    message += `%0A*TOTAL TO PAY: KSh ${total.toLocaleString()}*`;
+    // Apply discount to the WhatsApp message
+    if (isDiscountApplied) {
+        let discount = total * 0.2;
+        total = total * 0.8;
+        message += `%0A🎟️ *Promo Applied:* QUICK20 (-KSh ${Math.round(discount).toLocaleString()})%0A`;
+    }
 
-    // Open WhatsApp
+    message += `%0A*TOTAL TO PAY: KSh ${Math.round(total).toLocaleString()}*`;
+
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
     window.open(whatsappURL, "_blank");
     
-    // Clear cart, close modal, close sidebar
+    // Reset everything after order
     cart = [];
+    isDiscountApplied = false;
+    document.getElementById('discountMessage').style.display = 'none';
+    document.getElementById('promoCodeInput').value = '';
     updateCartUI();
     closeCheckout();
     toggleCart();
 }
 
-// --- 10. ACTIVE NAVIGATION SCROLL SPY ---
+// --- 11. ACTIVE NAVIGATION SCROLL SPY ---
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", () => {
     let current = "";
     
-    // Loop through sections to see which one is currently on screen
     sections.forEach((section) => {
         const sectionTop = section.offsetTop;
-        
-        // If we scroll past the top of the section (minus a little offset for the navbar)
         if (window.scrollY >= sectionTop - 150) {
             current = section.getAttribute("id");
         }
     });
 
-    // Update the nav links
     navLinks.forEach((link) => {
         link.classList.remove("active");
         if (link.getAttribute("href") === `#${current}`) {
@@ -192,3 +216,19 @@ window.addEventListener("scroll", () => {
         }
     });
 });
+
+// --- 12. CLAIM OFFER (Copy Promo Code) ---
+function claimOffer() {
+    const promoCode = "QUICK20";
+    
+    navigator.clipboard.writeText(promoCode).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }).catch(err => {
+        alert("Failed to copy code. Please manually type QUICK20 at checkout.");
+    });
+}
