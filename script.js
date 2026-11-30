@@ -130,67 +130,6 @@ function closeCheckout() {
 
 // --- 9. SUBMIT ORDER VIA WHATSAPP ---
 function submitOrder(event) {
-    event.preventDefault(); // Stop form from reloading page
-
-    // Get user details
-    const name = document.getElementById('customerName').value;
-    const phone = document.getElementById('customerPhone').value;
-    const address = document.getElementById('customerAddress').value;
-
-    // REPLACE WITH YOUR WHATSAPP NUMBER
-    const phoneNumber = "254791188746"; 
-
-    let message = `*NEW ORDER FROM QUICKBITE*%0A%0A`;
-    message += `👤 *Name:* ${name}%0A`;
-    message += `📞 *Phone:* ${phone}%0A`;
-    message += `📍 *Address:* ${address}%0A%0A`;
-    message += `🛒 *ORDER ITEMS:*%0A`;
-
-    let total = 0;
-
-    cart.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-        message += `▪️ ${item.quantity}x ${item.name} - KSh ${itemTotal.toLocaleString()}%0A`;
-    });
-
-    message += `%0A*TOTAL TO PAY: KSh ${total.toLocaleString()}*`;
-
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
-    window.open(whatsappURL, "_blank");
-    
-    // Clear cart, close modal, close sidebar
-    cart = [];
-    updateCartUI();
-    closeCheckout();
-    toggleCart();
-}
-// --- 7. OPEN CHECKOUT MODAL ---
-function checkout() {
-    if (cart.length === 0) {
-        alert("Your cart is empty! Add some food first.");
-        return;
-    }
-
-    // Calculate total to show in the modal
-    let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    
-    // Update the modal total
-    document.getElementById('checkoutTotal').innerText = `KSh ${total.toLocaleString()}`;
-
-    // Show the modal
-    document.getElementById('checkoutOverlay').classList.add('active');
-    document.getElementById('checkoutModal').classList.add('active');
-}
-
-// --- 8. CLOSE CHECKOUT MODAL ---
-function closeCheckout() {
-    document.getElementById('checkoutOverlay').classList.remove('active');
-    document.getElementById('checkoutModal').classList.remove('active');
-}
-
-// --- 9. SUBMIT ORDER VIA WHATSAPP ---
-function submitOrder(event) {
     event.preventDefault(); // Stop form from reloading the page
 
     // Get user details
@@ -227,7 +166,8 @@ function submitOrder(event) {
     closeCheckout();
     toggleCart();
 }
-// --- ACTIVE NAVIGATION SCROLL SPY ---
+
+// --- 10. ACTIVE NAVIGATION SCROLL SPY ---
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".nav-links a");
 
@@ -237,7 +177,6 @@ window.addEventListener("scroll", () => {
     // Loop through sections to see which one is currently on screen
     sections.forEach((section) => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         
         // If we scroll past the top of the section (minus a little offset for the navbar)
         if (window.scrollY >= sectionTop - 150) {
