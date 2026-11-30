@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Delicious Food Delivered</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Quick<span>Bite</span></div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cart" onclick="toggleCart(event)">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-text">
+            <span class="badge">Fast Delivery in 30 Mins</span>
+            <h1>Delicious Food, <br><span class="highlight">Delivered Fast.</span></h1>
+            <p>Order your favorite meals from the best local restaurants and get them delivered hot and fresh to your doorstep.</p>
+            <a href="#menu" class="btn">Order Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop" alt="Delicious Food">
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">What are you craving?</h2>
+        
+        <!-- Category Filters -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('burgers')">Burgers</button>
+            <button class="filter-btn" onclick="filterMenu('pizza')">Pizza</button>
+            <button class="filter-btn" onclick="filterMenu('drinks')">Drinks</button>
+        </div>
+
+        <div class="food-grid">
+            
+            <!-- Food 1 -->
+            <div class="food-card" data-category="burgers">
+                <div class="image-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-CwQBdPyPIMiObOxIrdcL5Vv2HbCWyQeXabIQBceaqw&s=10" alt="Classic Burger">
+                    <button class="add-btn" onclick="addToCart('Classic Beef Burger', 850)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Classic Beef Burger</h3>
+                    <p>Juicy beef patty, cheese, lettuce, and our secret sauce.</p>
+                    <span class="price">KSh 850</span>
+                </div>
+            </div>
+
+            <!-- Food 2 -->
+            <div class="food-card" data-category="pizza">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Pizza">
+                    <button class="add-btn" onclick="addToCart('Margherita Pizza', 1200)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Margherita Pizza</h3>
+                    <p>Wood-fired crust, fresh mozzarella, and basil.</p>
+                    <span class="price">KSh 1,200</span>
+                </div>
+            </div>
+
+            <!-- Food 3 -->
+            <div class="food-card" data-category="drinks">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600&auto=format&fit=crop" alt="Milkshake">
+                    <button class="add-btn" onclick="addToCart('Oreo Milkshake', 450)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Oreo Milkshake</h3>
+                    <p>Thick vanilla ice cream blended with Oreo cookies.</p>
+                    <span class="price">KSh 450</span>
+                </div>
+            </div>
+
+            <!-- Food 4 -->
+            <div class="food-card" data-category="burgers">
+                <div class="image-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR7QqhiF6yHH1eKnaT9st3v-qKQyhdpQTjZtVHyWr9IQ&s=10" alt="Chicken Burger">
+                    <button class="add-btn" onclick="addToCart('Crispy Chicken Burger', 750)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Crispy Chicken Burger</h3>
+                    <p>Fried chicken breast, coleslaw, and spicy mayo.</p>
+                    <span class="price">KSh 750</span>
+                </div>
+            </div>
+
+            <!-- Food 5 -->
+            <div class="food-card" data-category="pizza">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600&auto=format&fit=crop" alt="Sushi">
+                    <button class="add-btn" onclick="addToCart('Sushi Platter', 1500)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Deluxe Sushi Platter</h3>
+                    <p>Fresh salmon, tuna, and California rolls.</p>
+                    <span class="price">KSh 1,500</span>
+                </div>
+            </div>
+
+            <!-- Food 6 -->
+            <div class="food-card" data-category="drinks">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" alt="Salad">
+                    <button class="add-btn" onclick="addToCart('Garden Fresh Salad', 600)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="food-info">
+                    <h3>Garden Fresh Salad</h3>
+                    <p>Organic greens, cherry tomatoes, and citrus vinaigrette.</p>
+                    <span class="price">KSh 600</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Why Choose QuickBite?</h2>
+                <p>We deliver happiness to your doorstep. QuickBite partners with the best local restaurants in Nairobi to bring you hot, fresh, and delicious meals in under 30 minutes.</p>
+                <p>Whether you're craving a juicy burger, a cheesy pizza, or a healthy salad, we've got you covered. Fast delivery, secure payment, and 24/7 customer support.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=800&auto=format&fit=crop" alt="Delivery Rider">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>Get In Touch</h2>
+        <p>Have a question or want to partner with us?</p>
+        
+        <div class="contact-cards">
+            <div class="contact-card">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Call Us</h3>
+                <a href="tel:+254791188746">+254 791 188 746</a>
+            </div>
+            <div class="contact-card">
+                <i class="fa-solid fa-envelope"></i>
+                <h3>Email Us</h3>
+                <a href="mailto:lilacflame47@gmail.com">hello@quickbite.co.ke</a>
+            </div>
+            <div class="contact-card">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/254791188746" target="_blank">Chat with us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE-OUT CART -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(event)"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-cart" onclick="toggleCart(event)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-msg">Your cart is empty. Add some food!</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">KSh 0</span>
+            </div>
+            <button class="btn checkout-btn" onclick="checkout()">Checkout via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+    
+    <div class="checkout-modal" id="checkoutModal">
+        <button class="close-modal" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+        
+        <h2>Delivery Details</h2>
+        <p>Please enter your details to complete the order.</p>
+        
+        <form id="checkoutForm" onsubmit="submitOrder(event)">
+            <label>Full Name:</label>
+            <input type="text" id="customerName" placeholder="e.g., John Doe" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="customerPhone" placeholder="e.g., 0712 345 678" required>
+
+            <label>Delivery Address:</label>
+            <textarea id="customerAddress" placeholder="e.g., Apartment 4B, Westlands, Nairobi" rows="3" required></textarea>
+
+            <div class="checkout-summary">
+                <span>Total to Pay:</span>
+                <span id="checkoutTotal">KSh 0</span>
+            </div>
+
+            <button type="submit" class="btn">Confirm & Send via WhatsApp</button>
+        </form>
+    </div>
+
+    <!-- JavaScript Link (Must be at the very bottom) -->
+    <script src="script.js"></script>
+</body>
+</html>
