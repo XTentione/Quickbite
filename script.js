@@ -232,3 +232,26 @@ function claimOffer() {
         alert("Failed to copy code. Please manually type QUICK20 at checkout.");
     });
 }
+// --- SCROLL REVEAL FOR REVIEWS ---
+document.addEventListener("DOMContentLoaded", function() {
+    const reviewCards = document.querySelectorAll('.review-card');
+
+    // Set up the observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                // When the card comes into view, add the 'show' class
+                entry.target.classList.add('show');
+                // Stop observing once it has animated
+                observer.unobserve(entry.target); 
+            }
+        });
+    }, {
+        threshold: 0.2 // Trigger when 20% of the card is visible
+    });
+
+    // Tell the observer to watch every review card
+    reviewCards.forEach((card) => {
+        observer.observe(card);
+    });
+});

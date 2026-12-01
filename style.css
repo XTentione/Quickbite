@@ -1009,3 +1009,95 @@ nav {
         font-size: 1.8rem;
     }
 }
+/* --- TESTIMONIALS SECTION --- */
+.testimonials-section {
+    padding: 100px 8%;
+    background: #0a0a0c; /* Dark background to contrast the rest of the site */
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.03); /* Dark glass */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 20px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 107, 107, 0.3); /* Red glow on hover */
+}
+
+.stars {
+    color: #fbbf24; /* Gold */
+    font-size: 1rem;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 5px;
+}
+
+.review-card p {
+    color: #cccccc;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.reviewer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.reviewer h4 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.reviewer span {
+    color: #888;
+    font-size: 0.8rem;
+}
+/* --- SCROLL REVEAL ANIMATION --- */
+.review-card {
+    opacity: 0;
+    transform: translateY(50px); /* Start 50px lower */
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* This is the class JavaScript will add to make them pop up */
+.review-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger the animations so they don't all pop up at once */
+.review-card:nth-child(1) { transition-delay: 0.1s; }
+.review-card:nth-child(2) { transition-delay: 0.3s; }
+.review-card:nth-child(3) { transition-delay: 0.5s; }
